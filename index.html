@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Sustainability Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-emoji">🌱</span>
+                    <span class="logo-text">EcoTrack</span>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                        <li><a href="#analytics" class="nav-link">Analytics</a></li>
+                        <li><a href="#tips" class="nav-link">Tips</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="toggle-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Track Your Carbon Footprint</h1>
+                <p class="hero-subtitle">Monitor your environmental impact and make sustainable choices every day</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="dashboard-section">
+                <h2 class="section-title">Your Impact Overview</h2>
+                
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <!-- CO2 Saved Card -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <span class="card-icon">♻️</span>
+                            <h3 class="card-title">CO₂ Saved</h3>
+                        </div>
+                        <div class="card-value" id="co2Value">2,450</div>
+                        <div class="card-unit">kg this month</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 73%;"></div>
+                            </div>
+                            <span class="progress-text">73% to goal</span>
+                        </div>
+                    </div>
+
+                    <!-- Miles Biked Card -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <span class="card-icon">🚴</span>
+                            <h3 class="card-title">Miles Biked</h3>
+                        </div>
+                        <div class="card-value" id="milesValue">182</div>
+                        <div class="card-unit">this month</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 61%;"></div>
+                            </div>
+                            <span class="progress-text">61% to goal</span>
+                        </div>
+                    </div>
+
+                    <!-- Energy Usage Card -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <span class="card-icon">⚡</span>
+                            <h3 class="card-title">Energy Usage</h3>
+                        </div>
+                        <div class="card-value" id="energyValue">340</div>
+                        <div class="card-unit">kWh this month</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <span class="progress-text">45% to goal</span>
+                        </div>
+                    </div>
+
+                    <!-- Trees Planted Card -->
+                    <div class="metric-card">
+                        <div class="card-header">
+                            <span class="card-icon">🌳</span>
+                            <h3 class="card-title">Trees Planted</h3>
+                        </div>
+                        <div class="card-value" id="treesValue">12</div>
+                        <div class="card-unit">virtually this month</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                            <span class="progress-text">80% to goal</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="analytics-section">
+                <h2 class="section-title">Weekly CO₂ Trends</h2>
+                
+                <div class="chart-container">
+                    <canvas id="co2Chart"></canvas>
+                </div>
+
+                <div class="chart-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Weekly Average</span>
+                        <span class="stat-value">350 kg</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Peak Day</span>
+                        <span class="stat-value">445 kg (Friday)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lowest Day</span>
+                        <span class="stat-value">280 kg (Sunday)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tips Section -->
+            <section id="tips" class="tips-section">
+                <h2 class="section-title">Sustainability Tips</h2>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🚗</div>
+                        <h3 class="tip-title">Transportation</h3>
+                        <p class="tip-text">Use public transport, carpool, or bike for short distances to reduce CO₂ emissions.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">💡</div>
+                        <h3 class="tip-title">Energy Efficiency</h3>
+                        <p class="tip-text">Switch to LED bulbs and unplug devices to reduce energy consumption.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">🥗</div>
+                        <h3 class="tip-title">Diet Choices</h3>
+                        <p class="tip-text">Reduce meat consumption and choose locally sourced foods.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">♻️</div>
+                        <h3 class="tip-title">Recycling</h3>
+                        <p class="tip-text">Recycle paper, plastic, and metals to minimize waste in landfills.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">💧</div>
+                        <h3 class="tip-title">Water Conservation</h3>
+                        <p class="tip-text">Take shorter showers and fix leaks to conserve water.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">🛍️</div>
+                        <h3 class="tip-title">Smart Shopping</h3>
+                        <p class="tip-text">Buy sustainable products and choose eco-friendly brands.</p>
+                        <button class="tip-btn">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="about-section">
+                <h2 class="section-title">About EcoTrack</h2>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>EcoTrack is a sustainability dashboard designed to help individuals monitor and reduce their carbon footprint. By tracking your daily activities and energy usage, you can make informed decisions that contribute to a healthier planet.</p>
+                        <p>Our mission is to empower people with the tools and knowledge they need to live more sustainably. Together, we can make a difference in the fight against climate change.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-description">Active Users</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">125M</div>
+                            <div class="stat-description">kg CO₂ Saved</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500K</div>
+                            <div class="stat-description">Trees Planted</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 EcoTrack. Helping you track your carbon footprint. 🌱</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
